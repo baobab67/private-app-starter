@@ -36,7 +36,7 @@ jobs:
         run: node tools/smoke.cjs
       - name: Keep the screenshots of a failed run (3 days)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: screens, path: tools/out, retention-days: 3 }
       - name: Publish (copy next to main)
         run: git push origin HEAD:main
