@@ -19,7 +19,7 @@ jobs:
     env:
       APP_KEY: ${{ secrets.APP_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: next, fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
