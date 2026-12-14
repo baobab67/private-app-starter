@@ -1,0 +1,9 @@
+# Secret scan settings: gitleaks' built-in rules plus one for this app's group link (#k=<22 characters>).
+[extend]
+useDefault = true
+
+[[rules]]
+id = "group-link-key"
+description = "Group link with its key (#k=...)"
+regex = '''[#?&]k=[A-Za-z0-9_-]{22}\b'''
+keywords = ["k="]

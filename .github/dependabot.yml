@@ -1,0 +1,8 @@
+# Weekly update suggestions for the GitHub Actions used above. They target `next`,
+# so every update goes through the release gate before it reaches the app.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: next
+    schedule: { interval: weekly }

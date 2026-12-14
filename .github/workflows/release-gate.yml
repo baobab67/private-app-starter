@@ -1,0 +1,42 @@
+# Release gate. Claude pushes new versions to the `next` branch, never to `main`.
+# This runs a secret scan and the smoke test; only if both pass does it copy `next` to `main`,
+# which Vercel publishes to everyone's phones. A failed run changes nothing for the group.
+# Optional: add the group key as the repository secret APP_KEY so the unlocked app is tested too.
+name: Release gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [next]
+permissions:
+  contents: write
+concurrency:
+  group: release-gate
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_KEY: ${{ secrets.APP_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: next, fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Secret scan (gitleaks; fails on any password, token or group link)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz | tar xz gitleaks
+          ./gitleaks git . --config .gitleaks.toml --redact --exit-code 1
+          rm gitleaks
+      - name: Install test tools
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Smoke test (start screen, unlock, offline reload, no errors)
+        run: node scripts/smoke.cjs
+      - name: Keep the screenshots of a failed run (3 days)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: screens, path: scripts/out, retention-days: 3 }
+      - name: Publish (copy next to main)
+        run: git push origin HEAD:main

@@ -1,0 +1,24 @@
+/* Design tokens: one place for colours, spacing and type. Light and dark both. */
+:root { --bg:#f7f7f5; --card:#fff; --ink:#1c1c1e; --quiet:#5f6368; --line:#d9d9d6; --accent:#0a7c66; --danger:#b3261e;
+  --r:12px; --s1:4px; --s2:8px; --s3:16px; --s4:24px; color-scheme: light dark;
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --bg:#000; --card:#1c1c1e; --ink:#f2f2f7; --quiet:#a1a1a6; --line:#38383a; --accent:#3ddbb8; --danger:#ff6b60; } }
+:root[data-theme=dark] { --bg:#000; --card:#1c1c1e; --ink:#f2f2f7; --quiet:#a1a1a6; --line:#38383a; --accent:#3ddbb8; --danger:#ff6b60; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+h1 { font-size:1.4rem; margin:0; } h2 { font-size:1.15rem; margin:var(--s4) 0 var(--s2); }
+button, select, input { font:inherit; min-height:44px; border-radius:var(--r); border:1px solid var(--line); background:var(--card); color:var(--ink); padding:0 var(--s3); }
+button { background:var(--accent); color:#fff; border:0; font-weight:600; }
+.textbtn { background:none; color:var(--accent); padding:0 var(--s2); }
+.danger { background:none; color:var(--danger); border:1px solid var(--danger); }
+.note { color:var(--quiet); font-size:.9rem; }
+#gate { max-width:420px; margin:12vh auto 0; padding:var(--s4); text-align:center; display:grid; gap:var(--s3); }
+#gate form { display:grid; gap:var(--s2); text-align:left; } #gate label { color:var(--quiet); font-size:.9rem; }
+header.top { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:var(--s3); background:var(--bg); border-bottom:1px solid var(--line); }
+main { padding:var(--s3); display:grid; gap:var(--s3); max-width:720px; margin:0 auto; }
+.card { background:var(--card); border-radius:var(--r); padding:var(--s3); border:1px solid var(--line); }
+.card h2 { margin-top:0; } .card ul { margin:0; padding-left:1.2em; }
+.private { border-left:4px solid var(--accent); }
+dialog { width:min(92vw,480px); border:0; border-radius:var(--r); background:var(--card); color:var(--ink); padding:var(--s4); }
+dialog::backdrop { background:rgba(0,0,0,.4); }
+.row { display:flex; justify-content:space-between; align-items:center; gap:var(--s3); margin:var(--s3) 0; }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a7c66">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Our app</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- Start screen: the only thing anyone sees without the group link -->
+  <section id="gate" hidden>
+    <img src="icons/icon-192.png" alt="" width="72" height="72">
+    <h1 id="appName">Our app</h1>
+    <p id="gateMsg">Open the group link you were sent to unlock this app.</p>
+    <form id="phraseForm" autocomplete="off">
+      <label for="phrase">Or type the four-word backup phrase</label>
+      <input id="phrase" name="phrase" type="text" autocapitalize="none" spellcheck="false" placeholder="word-word-word-word">
+      <button type="submit">Unlock</button>
+    </form>
+    <button id="pasteLink" type="button" hidden>Paste group link</button>
+  </section>
+
+  <!-- The app itself -->
+  <div id="app" hidden>
+    <header class="top">
+      <h1 id="title">Our app</h1>
+      <button id="openSettings" type="button" class="textbtn">Settings</button>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <dialog id="settings">
+    <h2>Settings</h2>
+    <label class="row">Appearance
+      <select id="theme"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <div class="row">Offline
+      <button id="saveOffline" type="button">Save for offline</button>
+    </div>
+    <p id="offlineStatus" class="note"></p>
+    <div class="row">Version <button id="version" type="button" class="textbtn"></button></div>
+    <ul id="changelog" hidden></ul>
+    <div class="row"><button id="lock" type="button" class="danger">Lock this phone</button></div>
+    <form method="dialog"><button>Done</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
