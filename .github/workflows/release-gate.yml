@@ -19,10 +19,10 @@ jobs:
     env:
       APP_KEY: ${{ secrets.APP_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: next, fetch-depth: 0 }
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
       - name: Secret scan (gitleaks; fails on any password, token or group link)
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz | tar xz gitleaks
@@ -36,7 +36,7 @@ jobs:
         run: node tools/smoke.cjs
       - name: Keep the screenshots of a failed run (3 days)
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with: { name: screens, path: tools/out, retention-days: 3 }
       - name: Publish (copy next to main)
         run: git push origin HEAD:main
