@@ -26,17 +26,17 @@ jobs:
       - name: Secret scan (gitleaks; fails on any password, token or group link)
         run: |
           curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz | tar xz gitleaks
-          ./gitleaks git . --config .gitleaks.toml --redact --exit-code 1
+          ./gitleaks git . --config tools/gitleaks.toml --redact --exit-code 1
           rm gitleaks
       - name: Install test tools
         run: |
           npm i --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
       - name: Smoke test (start screen, unlock, offline reload, no errors)
-        run: node scripts/smoke.cjs
+        run: node tools/smoke.cjs
       - name: Keep the screenshots of a failed run (3 days)
         if: failure()
         uses: actions/upload-artifact@v4
-        with: { name: screens, path: scripts/out, retention-days: 3 }
+        with: { name: screens, path: tools/out, retention-days: 3 }
       - name: Publish (copy next to main)
         run: git push origin HEAD:main

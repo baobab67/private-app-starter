@@ -1,5 +1,5 @@
 node_modules/
-scripts/out/
+tools/out/
 .env
 .env.*
 .vercel

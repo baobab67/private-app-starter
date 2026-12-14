@@ -1,25 +1,23 @@
 # Private app starter
 
-A starting point for a private phone app that you build by talking to Claude. It works offline, installs on the Home Screen,
-and only people with your group link can open it. No coding needed.
+Start here. This is the starting point for a private phone app that you build by talking to Claude.
+It works offline, installs on your Home Screen, and opens only for people who have your group link.
+You don't need to write any code.
 
-**[Create my app](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbaobab67%2Fprivate-app-starter&project-name=my-app&repository-name=my-app)**
-(copies this starter into your own private GitHub repository and puts it online with Vercel)
+**[Create my app](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbaobab67%2Fprivate-app-starter&project-name=my-app&repository-name=my-app)**:
+this copies the starter into your own private GitHub account and puts it online.
+Then connect Claude to your new app and send it the starter message from the guide.
 
-Then follow the guide: connect Claude to your new repository and send the starter message. Claude follows `CLAUDE.md`.
+## What's in here
 
-## What's inside
-| File | What it does |
+| Folder or file | What it is |
 | --- | --- |
-| `index.html`, `app.js`, `app.css` | The app: start screen, private content, Settings |
-| `sw.js`, `manifest.webmanifest`, `icons/` | Offline use and the Home Screen icon |
-| `vercel.json`, `robots.txt` | Security settings; keeps the app out of search engines |
-| `data/` | `private.enc.json` (encrypted content), `gate.json` (backup phrase), `changelog.json` (version notes) |
-| `scripts/keys.mjs` | Makes the group link and phrase; encrypts the content |
-| `scripts/release.mjs`, `scripts/smoke.cjs` | New version number and note; the automatic test |
-| `.github/` | The release gate (secret scan + test before publishing) and weekly update suggestions |
-| `CLAUDE.md` | The rules Claude follows in this repository |
+| `app/` | The app itself: what people see on their phones |
+| `tools/` | Behind-the-scenes helpers Claude uses: the private-link maker, the version stamp and the automatic test |
+| `vercel.json` | Security settings for the website. It must stay at the top, because that's where Vercel looks |
+| `LICENSE` | The terms for reusing this starter (MIT) |
+
+The hidden folders `.claude/` (the rules Claude follows) and `.github/` (the safety checks that run before each update) work on their own. You never need to open them.
 
 ## Credits
-Backup-phrase words: the EFF Large Wordlist by the Electronic Frontier Foundation, CC BY 3.0 US
-(https://www.eff.org/dice). Starter code: MIT licence (see LICENSE).
+Backup-phrase words: the EFF Large Wordlist by the Electronic Frontier Foundation, CC BY 3.0 US (https://www.eff.org/dice).

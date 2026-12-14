@@ -1,11 +1,11 @@
 // Smoke test of what must never break: start screen without the link, unlock with it, reload with no internet,
 // no JavaScript or Content-Security-Policy errors, and a What's new note for this version.
-//   APP_KEY=<k> node scripts/smoke.cjs      (without APP_KEY only the start screen is tested)   exit 0 = pass
-// Screenshots go to scripts/out/ (git-ignored): look at them before every release.
+//   APP_KEY=<k> node tools/smoke.cjs      (without APP_KEY only the start screen is tested)   exit 0 = pass
+// Screenshots go to tools/out/ (git-ignored): look at them before every release.
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, '..'), KEY = process.env.APP_KEY || '', OUT = path.join(__dirname, 'out');
+const REPO = path.join(__dirname, '..'), ROOT = path.join(REPO, 'app'), KEY = process.env.APP_KEY || '', OUT = path.join(__dirname, 'out');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
-const VH = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'))).headers[0].headers.map(h => [h.key, h.value]));
+const VH = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(REPO, 'vercel.json'))).headers[0].headers.map(h => [h.key, h.value]));
 let offline = false;
 const srv = http.createServer((q, r) => { if (offline) return r.destroy();
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; const file = path.join(ROOT, p);
